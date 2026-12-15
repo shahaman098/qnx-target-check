@@ -65,3 +65,7 @@ python3 target_check.py probe --target x86_64
 The probe compiles a small Neutrino channel example with QNX's `qcc` using the selected compiler variant, then reads the linked output. The target program is not executed by the host tool. The local tests use clearly labelled synthetic ELF headers and can run before the SDK is installed.
 
 [QNX 8.0 qcc](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html) · [QNX cross-compilation environment](https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_QNX_cross_env.html) · [QNX 8.0 loader paths](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/chroot.html)
+
+## Demo
+
+`vhs demo/demo.tape` records the submission video. It runs the commands above against the published QNX SDP 8.0 curl builds. `python3 verify_public_samples.py --keep samples` keeps the extracted binaries for manual inspection.

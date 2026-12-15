@@ -79,5 +79,14 @@ def verify(root):
 
 
 if __name__ == "__main__":
-    with TemporaryDirectory(prefix="qnx-public-check-") as folder:
-        verify(Path(folder))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--keep", type=Path, help="new directory to keep the extracted samples in")
+    args = parser.parse_args()
+    if args.keep:
+        args.keep.mkdir(parents=True, exist_ok=False)
+        verify(args.keep)
+    else:
+        with TemporaryDirectory(prefix="qnx-public-check-") as folder:
+            verify(Path(folder))
