@@ -8,7 +8,7 @@ A host-side check for QNX 8.0 cross-compilation outputs. An AArch64 ELF built fo
 
 - `target_check.py` checks for the QNX 8.0 dynamic loader `/usr/lib/ldqnx-64.so.2` (`INTERPRETER`) and the ELF machine values for the two QNX 8.0 targets, AArch64 (183) and x86-64 (62) (`TARGETS`).
 - `verify_public_samples.py` downloads curl as published for QNX SDP 8.0 from curl.se, checks the archive's SHA-256 and inspects the real QNX binaries. [Captured output](evidence/qnx80-curl-sample-check.txt)
-- `probe` compiles a Neutrino channel example (`probe.c`: `ChannelCreate`, `ConnectAttach`) with QNX `qcc` using `gcc_ntoaarch64le` or `gcc_ntox86_64`, then inspects the linked output.
+- `probe` compiles a Neutrino channel example (`probe.c`: `ChannelCreate`, `ChannelDestroy`, guarded by `__QNXNTO__`) with QNX `qcc` using `gcc_ntoaarch64le` or `gcc_ntox86_64`, then inspects the linked output.
 
 ## Build and run
 
