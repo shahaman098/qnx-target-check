@@ -2,6 +2,39 @@
 
 A host-side check for QNX 8.0 cross-compilation outputs. An AArch64 ELF built for Linux can have the expected CPU architecture and still have the wrong loader. The check reads both the ELF machine field and the QNX dynamic interpreter before a binary is packaged or transferred to a target.
 
+**QNX Global Hackathon entry, category: Developer Tooling & Host Tools.** Licence: MIT.
+
+## How it connects to QNX 8.0
+
+- `target_check.py` checks for the QNX 8.0 dynamic loader `/usr/lib/ldqnx-64.so.2` (`INTERPRETER`) and the ELF machine values for the two QNX 8.0 targets, AArch64 (183) and x86-64 (62) (`TARGETS`).
+- `verify_public_samples.py` downloads curl as published for QNX SDP 8.0 from curl.se, checks the archive's SHA-256 and inspects the real QNX binaries. [Captured output](evidence/qnx80-curl-sample-check.txt)
+- `probe` compiles a Neutrino channel example (`probe.c`: `ChannelCreate`, `ConnectAttach`) with QNX `qcc` using `gcc_ntoaarch64le` or `gcc_ntox86_64`, then inspects the linked output.
+
+## Build and run
+
+| | |
+|---|---|
+| QNX version | QNX SDP 8.0 |
+| Targets inspected | QNX 8.0 AArch64 and x86-64 dynamic ELF64 executables and shared objects |
+| Host | Any OS with Python 3.10+ (tested on macOS arm64, Python 3.14). No dependencies beyond the standard library |
+| Toolchain | QNX `qcc` from SDP 8.0, only for the `probe` command |
+
+```sh
+git clone <this repo> && cd qnx-target-check
+python3 -m unittest -v                 # 14 offline tests, no SDK needed
+python3 verify_public_samples.py       # real QNX SDP 8.0 curl builds; needs `ar` and internet
+```
+
+## What has been verified
+
+| Check | Status |
+|---|---|
+| Unit tests (synthetic ELF graphs, cycles, malformed objects) | 14 pass |
+| Published QNX SDP 8.0 curl, AArch64 and x86-64 | loader and six direct imports verified |
+| Partial stages of the same builds | five missing `libcurl.so.12` imports found per target |
+| Debian AArch64 curl | rejected: right architecture, Linux loader |
+| `qcc` probe compile and running on a QNX target | not yet run |
+
 ```sh
 python3 target_check.py inspect ./build/my_app --target aarch64
 python3 target_check.py inspect ./build/my_app --target x86_64 --dependencies

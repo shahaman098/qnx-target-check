@@ -1,0 +1,5 @@
+QNX 8.0 aarch64: loader and six direct imports verified
+Partial aarch64 stage: libcurl present, with five missing imports of its own
+QNX 8.0 x86_64: loader and six direct imports verified
+Partial x86_64 stage: libcurl present, with five missing imports of its own
+Debian AArch64: architecture matched and Linux loader was rejected
