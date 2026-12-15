@@ -20,7 +20,7 @@ A host-side check for QNX 8.0 cross-compilation outputs. An AArch64 ELF built fo
 | Toolchain | QNX `qcc` from SDP 8.0, only for the `probe` command |
 
 ```sh
-git clone <this repo> && cd qnx-target-check
+git clone https://github.com/shahaman098/qnx-target-check && cd qnx-target-check
 python3 -m unittest -v                 # 14 offline tests, no SDK needed
 python3 verify_public_samples.py       # real QNX SDP 8.0 curl builds; needs `ar` and internet
 ```
@@ -32,6 +32,7 @@ python3 verify_public_samples.py       # real QNX SDP 8.0 curl builds; needs `ar
 | Unit tests (synthetic ELF graphs, cycles, malformed objects) | 14 pass |
 | Published QNX SDP 8.0 curl, AArch64 and x86-64 | loader and six direct imports verified |
 | Partial stages of the same builds | five missing `libcurl.so.12` imports found per target |
+| Library missing only at the second level, and cyclic imports | `test_transitive_stage_checks_cycle_and_reports_unavailable_child`: direct mode passes, transitive mode fails and names the parent |
 | Debian AArch64 curl | rejected: right architecture, Linux loader |
 | `qcc` probe compile and running on a QNX target | not yet run |
 
@@ -68,4 +69,4 @@ The probe compiles a small Neutrino channel example with QNX's `qcc` using the s
 
 ## Demo
 
-`vhs demo/demo.tape` records the submission video. It runs the commands above against the published QNX SDP 8.0 curl builds. `python3 verify_public_samples.py --keep samples` keeps the extracted binaries for manual inspection.
+`vhs demo/demo.tape` records the submission video. It runs the commands above against the published QNX SDP 8.0 curl builds. `python3 verify_public_samples.py --keep samples` (a new directory) keeps the extracted binaries for manual inspection.
